@@ -45,7 +45,7 @@ export default function StartWithIdeaPage() {
             Already have an STL file?{" "}
             <Link
               href="/print"
-              className="inline-flex items-center gap-1 font-medium text-[#F6F3EC] underline decoration-[#FF641E] underline-offset-4 hover:text-[#FF641E]"
+              className="susi-underline inline-flex items-center gap-1 font-medium text-[#F6F3EC] transition-colors hover:text-[#FF641E]"
             >
               Open Print Studio
               <ArrowRight className="h-3.5 w-3.5" />

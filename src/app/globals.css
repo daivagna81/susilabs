@@ -112,6 +112,35 @@ input[type="range"].susi-range::-moz-range-thumb {
   outline-offset: 2px;
 }
 
+/* Snappy left-to-right hover underline (replaces static underlines site-wide) */
+.susi-underline {
+  position: relative;
+  padding-bottom: 2px;
+  text-decoration: none;
+}
+
+.susi-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--accent-orange);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.susi-underline:hover::after,
+.susi-underline:focus-visible::after,
+.group:hover .susi-underline::after,
+.group:focus-visible .susi-underline::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
 /* ============================================================================
    LIGHT MODE — Warm Architectural Beige Theme (zero pure white across routes)
    ============================================================================ */

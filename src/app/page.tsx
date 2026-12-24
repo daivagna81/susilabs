@@ -136,7 +136,7 @@ export default function HomePage() {
                 href="/idea"
                 className="group inline-flex items-center gap-2 py-2 text-sm text-[#D7D2C9] transition-colors hover:text-[#F6F3EC]"
               >
-                <span className="border-b border-[#3A3A3A] pb-0.5 transition-colors group-hover:border-[#FF641E]">
+                <span className="susi-underline inline-block">
                   Start with an idea
                 </span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[#767169] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FF641E]" />

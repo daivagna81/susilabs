@@ -66,7 +66,7 @@ export function SiteFooter() {
             <li>
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="font-mono text-[13px] text-[#F6F3EC] underline decoration-[#3A3A3A] underline-offset-4 hover:decoration-[#FF641E]"
+                className="susi-underline inline-block font-mono text-[13px] text-[#F6F3EC] transition-colors hover:text-[#FF641E]"
               >
                 {siteConfig.contact.email}
               </a>
@@ -74,7 +74,7 @@ export function SiteFooter() {
             <li>
               <a
                 href={`tel:${siteConfig.contact.phoneHref}`}
-                className="font-mono text-[13px] text-[#F6F3EC] underline decoration-[#3A3A3A] underline-offset-4 hover:decoration-[#FF641E]"
+                className="susi-underline inline-block font-mono text-[13px] text-[#F6F3EC] transition-colors hover:text-[#FF641E]"
               >
                 {siteConfig.contact.phoneDisplay}
               </a>
@@ -84,7 +84,7 @@ export function SiteFooter() {
                 href={siteConfig.contact.storeUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="font-mono text-[13px] text-[#F6F3EC] underline decoration-[#3A3A3A] underline-offset-4 hover:decoration-[#FF641E]"
+                className="susi-underline inline-block font-mono text-[13px] text-[#F6F3EC] transition-colors hover:text-[#FF641E]"
               >
                 {siteConfig.contact.storeDomain} ↗
               </a>
@@ -95,7 +95,7 @@ export function SiteFooter() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-sm text-[#F6F3EC] underline decoration-[#3A3A3A] underline-offset-4 hover:decoration-[#FF641E]"
+                  className="susi-underline inline-block text-sm text-[#F6F3EC] transition-colors hover:text-[#FF641E]"
                 >
                   WhatsApp studio desk
                 </a>

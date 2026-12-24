@@ -92,7 +92,7 @@ export function HeroStudioSection() {
                 <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#767169] transition-colors group-hover:text-[#FF641E]">
                   02 /
                 </span>
-                <span className="border-b border-[#3A3A3A] pb-0.5 transition-colors group-hover:border-[#FF641E]">
+                <span className="susi-underline inline-block">
                   Start with an idea
                 </span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[#767169] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FF641E]" />

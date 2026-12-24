@@ -128,7 +128,7 @@ export function HeroLampshadeSection() {
 
           <Link
             href="/print?sample=folded-lampshade"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F6F3EC] underline decoration-[#3A3A3A] underline-offset-4 transition-colors hover:text-[#FF641E] hover:decoration-[#FF641E]"
+            className="susi-underline inline-flex items-center gap-1.5 text-xs font-medium text-[#F6F3EC] transition-colors hover:text-[#FF641E]"
           >
             Try this model
             <ArrowUpRight className="h-3.5 w-3.5" />

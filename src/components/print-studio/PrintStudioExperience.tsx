@@ -1672,7 +1672,7 @@ export function PrintStudioExperience({
                       setTransform(DEFAULT_TRANSFORM);
                       invalidateSliceResults();
                     }}
-                    className="text-[11px] text-[#A8A298] underline hover:text-white"
+                    className="susi-underline inline-block text-[11px] text-[#A8A298] transition-colors hover:text-white"
                   >
                     Reset transform
                   </button>
@@ -1767,7 +1767,7 @@ export function PrintStudioExperience({
                   <button
                     type="button"
                     onClick={handleCancelSlice}
-                    className="text-[#A8A298] underline hover:text-white"
+                    className="susi-underline inline-block text-[#A8A298] transition-colors hover:text-white"
                   >
                     Cancel
                   </button>
@@ -1784,7 +1784,7 @@ export function PrintStudioExperience({
                   <button
                     type="button"
                     onClick={() => setQuoteModalOpen(true)}
-                    className="text-xs text-[#C7C2B8] underline decoration-white/30 underline-offset-4 hover:text-white"
+                    className="susi-underline inline-block text-xs text-[#C7C2B8] transition-colors hover:text-white"
                   >
                     Manual quote
                   </button>
@@ -1966,7 +1966,7 @@ export function PrintStudioExperience({
                     <button
                       type="button"
                       onClick={handleFitToBed}
-                      className="font-mono text-[10px] text-[#FF641E] underline"
+                      className="susi-underline inline-block font-mono text-[10px] text-[#FF641E]"
                     >
                       Fit bed
                     </button>
