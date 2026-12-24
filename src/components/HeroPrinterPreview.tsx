@@ -101,12 +101,12 @@ export const HERO_MACHINE_STATIONS: MachineStation[] = [
 const SPRING_STIFFNESS = 68;
 const SPRING_DAMPING = 13.2;
 
-// 2D Circular Wheel SVG Geometry (480x480 wheel; only the top ~90° quarter arc peeks into the 96px window!)
-const WHEEL_SIZE = 480;
-const WHEEL_CX = 240;
-const WHEEL_CY = 240;
-const WHEEL_OUTER_R = 232;
-const WHEEL_LABEL_R = 183;
+// 2D Circular Wheel SVG Geometry (440x440 wheel; only the top ~90° quarter arc peeks into the 84px window!)
+const WHEEL_SIZE = 440;
+const WHEEL_CX = 220;
+const WHEEL_CY = 220;
+const WHEEL_OUTER_R = 212;
+const WHEEL_LABEL_R = 166;
 
 // Precomputed 120 knurled rim ticks (every 3°) for unmistakable rolling motion
 const KNURL_TICKS = Array.from({ length: 120 }).map((_, i) => ({
@@ -364,7 +364,7 @@ export function HeroPrinterPreview({
           onStep(-1);
         }
       }}
-      className="group relative flex aspect-[4/3] w-full flex-col overflow-hidden border border-[#222226] bg-[#101010]/65 transition-colors duration-300 hover:border-[#35353A] sm:aspect-[6/5] lg:aspect-[11/10]"
+      className="group relative flex aspect-[4/3] w-full flex-col overflow-hidden border border-[#222226] bg-[#101010]/65 transition-colors duration-300 hover:border-[#35353A] sm:aspect-[6/5] lg:aspect-auto lg:h-[clamp(420px,62dvh,520px)]"
     >
       {/* Architectural corner registration brackets */}
       <span
@@ -412,19 +412,19 @@ export function HeroPrinterPreview({
         onPointerUp={handleWheelPointerUp}
         onPointerCancel={handleWheelPointerUp}
         title="Scroll or drag the wheel to spin between machines"
-        className="relative z-20 h-[96px] cursor-grab select-none overflow-hidden border-t border-[#222226] bg-[#141416]/95 backdrop-blur-md active:cursor-grabbing"
+        className="relative z-20 h-[84px] cursor-grab select-none overflow-hidden border-t border-[#222226] bg-[#141416]/95 backdrop-blur-md active:cursor-grabbing"
       >
         {/* Fixed center signal-orange precision index pointer triangle + dynamic glow */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-0 z-30 flex -translate-x-1/2 flex-col items-center"
         >
-          <svg width="14" height="10" viewBox="0 0 14 10" className="block">
+          <svg width="12" height="9" viewBox="0 0 14 10" className="block">
             <polygon points="7,9 1,0 13,0" fill="#FF641E" />
           </svg>
           <div
             ref={velocityGlowRef}
-            className="h-4 w-[1.5px] bg-[#FF641E]"
+            className="h-3.5 w-[1.5px] bg-[#FF641E]"
             style={{ opacity: 0.4 }}
           />
         </div>
@@ -449,9 +449,9 @@ export function HeroPrinterPreview({
           }}
         />
 
-        {/* Rotating 2D Circular Wheel — positioned so ONLY the top ~90° quarter circle peeks inside the 96px window! */}
+        {/* Rotating 2D Circular Wheel — positioned so ONLY the top ~90° quarter circle peeks inside the 84px window! */}
         <div
-          className="pointer-events-none absolute left-1/2 top-[12px] -translate-x-1/2"
+          className="pointer-events-none absolute left-1/2 top-[9px] -translate-x-1/2"
           style={{ width: WHEEL_SIZE, height: WHEEL_SIZE }}
         >
           <svg
@@ -483,7 +483,7 @@ export function HeroPrinterPreview({
             <circle
               cx={WHEEL_CX}
               cy={WHEEL_CY}
-              r={198}
+              r={181}
               fill={dialInnerFill}
               stroke={inkStroke}
               strokeOpacity={isLight ? 0.14 : 0.15}
@@ -492,7 +492,7 @@ export function HeroPrinterPreview({
             <circle
               cx={WHEEL_CX}
               cy={WHEEL_CY}
-              r={168}
+              r={152}
               fill="none"
               stroke={inkStroke}
               strokeOpacity={isLight ? 0.16 : 0.16}
@@ -505,9 +505,9 @@ export function HeroPrinterPreview({
               <line
                 key={`spoke-${angle}`}
                 x1={WHEEL_CX}
-                y1={WHEEL_CY - 198}
+                y1={WHEEL_CY - 181}
                 x2={WHEEL_CX}
-                y2={WHEEL_CY - 168}
+                y2={WHEEL_CY - 152}
                 stroke={inkStroke}
                 strokeOpacity={angle % 90 === 0 ? 0.34 : 0.16}
                 strokeWidth={angle % 90 === 0 ? 1.5 : 1}
@@ -518,12 +518,12 @@ export function HeroPrinterPreview({
             {/* 120 perimeter knurled scroll-wheel teeth (every 3°) */}
             {KNURL_TICKS.map(({ angle, isCardinal, isHalfStep, isMedium }) => {
               const tickLen = isCardinal
-                ? 22
+                ? 20
                 : isHalfStep
-                  ? 16
+                  ? 14
                   : isMedium
-                    ? 12
-                    : 6;
+                    ? 10
+                    : 5;
               return (
                 <line
                   key={`tick-${angle}`}
@@ -541,7 +541,7 @@ export function HeroPrinterPreview({
                           ? 0.42
                           : 0.2
                   }
-                  strokeWidth={isCardinal ? 2.6 : isHalfStep ? 1.6 : 1}
+                  strokeWidth={isCardinal ? 2.4 : isHalfStep ? 1.5 : 1}
                   transform={`rotate(${angle} ${WHEEL_CX} ${WHEEL_CY})`}
                 />
               );
@@ -552,11 +552,11 @@ export function HeroPrinterPreview({
               <text
                 key={`deg-${angle}`}
                 x={WHEEL_CX}
-                y={WHEEL_CY - 199}
+                y={WHEEL_CY - 183}
                 textAnchor="middle"
                 fill={inkStroke}
                 fillOpacity={0.44}
-                fontSize="8.5"
+                fontSize="8"
                 fontFamily="var(--font-mono), monospace"
                 letterSpacing="1.2"
                 transform={`rotate(${angle} ${WHEEL_CX} ${WHEEL_CY})`}
@@ -576,18 +576,18 @@ export function HeroPrinterPreview({
                   {/* Small cardinal signal dot above active label */}
                   <circle
                     cx={WHEEL_CX}
-                    cy={WHEEL_CY - 203}
-                    r={isSelected ? 2.6 : 1.8}
+                    cy={WHEEL_CY - 186}
+                    r={isSelected ? 2.4 : 1.7}
                     fill="#FF641E"
                     fillOpacity={isSelected ? 1 : 0.45}
                   />
                   <text
                     fill={isSelected ? "#FF641E" : inkStroke}
                     fillOpacity={isSelected ? 1 : 0.68}
-                    fontSize="11"
+                    fontSize="10.5"
                     fontWeight="600"
                     fontFamily="var(--font-mono), monospace"
-                    letterSpacing="2.2"
+                    letterSpacing="2"
                   >
                     <textPath
                       href={`#${labelArcId}`}
