@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getWhatsAppHref, siteConfig } from "@/config/site";
+import { SusiLabsLogo } from "@/components/SusiLabsLogo";
 
 export function SiteFooter() {
   const whatsappHref = getWhatsAppHref("Hi Susi Labs, I have a fabrication enquiry.");
@@ -8,9 +9,9 @@ export function SiteFooter() {
     <footer className="border-t border-[#242424] bg-[#101010] text-[#A8A298]">
       <div className="mx-auto grid max-w-[1380px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-12">
         <div className="md:col-span-5">
-          <p className="text-[13px] font-semibold tracking-[0.22em] text-[#F6F3EC]">
-            {siteConfig.wordmark}
-          </p>
+          <div className="text-[#F6F3EC]">
+            <SusiLabsLogo className="h-[20px] w-auto" />
+          </div>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#A8A298]">
             Independent digital fabrication studio in India. 3D printing, resin,
             laser cutting, and CNC milling—from uploaded files or custom ideas.

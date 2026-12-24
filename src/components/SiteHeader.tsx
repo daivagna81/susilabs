@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { SusiLabsLogo } from "@/components/SusiLabsLogo";
 import { useTheme } from "@/components/ThemeProvider";
 
 const NAV_LINKS = [
@@ -24,21 +25,10 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-3 text-[#FF641E] transition-opacity hover:opacity-85"
+          className="flex shrink-0 items-center text-[#F6F3EC] transition-opacity hover:opacity-85"
           aria-label={`${siteConfig.name} home`}
         >
-          {siteConfig.logoPath ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={siteConfig.logoPath}
-              alt={siteConfig.name}
-              className="h-7 w-auto"
-            />
-          ) : (
-            <span className="text-[17px] font-bold tracking-[0.2em] text-[#FF641E] sm:text-[18px]">
-              {siteConfig.wordmark}
-            </span>
-          )}
+          <SusiLabsLogo className="h-[22px] w-auto sm:h-[25px]" />
         </Link>
 
         {/* Desktop navigation — spread evenly across the full bar */}
