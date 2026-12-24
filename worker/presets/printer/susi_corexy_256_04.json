@@ -1,0 +1,20 @@
+{
+  "type": "machine",
+  "name": "Susi Studio CoreXY 256 0.4 nozzle",
+  "from": "User",
+  "gcode_flavor": "klipper",
+  "nozzle_diameter": ["0.4"],
+  "printable_area": ["0x0", "256x0", "256x256", "0x256"],
+  "printable_height": "256",
+  "machine_max_acceleration_x": ["10000", "10000"],
+  "machine_max_acceleration_y": ["10000", "10000"],
+  "machine_max_acceleration_z": ["500", "500"],
+  "machine_max_speed_x": ["500", "200"],
+  "machine_max_speed_y": ["500", "200"],
+  "machine_max_speed_z": ["20", "20"],
+  "retraction_length": ["0.8"],
+  "retraction_speed": ["30"],
+  "z_hop": ["0.4"],
+  "machine_start_gcode": "G28\nG90\nM83",
+  "machine_end_gcode": "M104 S0\nM140 S0\nM84"
+}

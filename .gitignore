@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+.susi-data/
+worker/.venv/
+worker/__pycache__/
+worker/tmp/
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+# Oversized 88 MB source STL (website uses decimated 3 MB public/models/medieval_knight_web.stl)
+/medieval_knight.stl
+/public/models/medieval_knight.stl
+# Local scratch & internal design reference docs
+/New Text Document.txt
+/Susi-Labs-Print-Studio/
+/Susi-Labs-Antigravity.md
+/HANDOVER.md

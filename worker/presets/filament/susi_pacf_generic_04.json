@@ -1,0 +1,14 @@
+{
+  "type": "filament",
+  "name": "Susi Carbon-Fiber Nylon 0.4",
+  "from": "User",
+  "filament_type": ["PA-CF"],
+  "filament_density": ["1.18"],
+  "filament_diameter": ["1.75"],
+  "filament_flow_ratio": ["0.96"],
+  "nozzle_temperature": ["285"],
+  "nozzle_temperature_initial_layer": ["285"],
+  "hot_plate_temp": ["100"],
+  "hot_plate_temp_initial_layer": ["100"],
+  "filament_max_volumetric_speed": ["10"]
+}

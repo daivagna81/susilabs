@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "notes": "Trusted Susi Labs OrcaSlicer preset registry. All profiles must be fully resolved and stripped of printer credentials, network hosts, and post-processing scripts.",
+  "printers": {
+    "susi_corexy_256_04": {
+      "file": "printer/susi_corexy_256_04.json",
+      "bed_x_mm": 256,
+      "bed_y_mm": 256,
+      "bed_z_mm": 256,
+      "nozzle_mm": 0.4
+    }
+  },
+  "processes": {
+    "susi_020_standard": {
+      "file": "process/susi_020_standard.json",
+      "layer_height_mm": 0.20
+    },
+    "susi_012_fine": {
+      "file": "process/susi_012_fine.json",
+      "layer_height_mm": 0.12
+    },
+    "susi_028_draft": {
+      "file": "process/susi_028_draft.json",
+      "layer_height_mm": 0.28
+    }
+  },
+  "filaments": {
+    "susi_pla_generic_04": {
+      "file": "filament/susi_pla_generic_04.json",
+      "material_id": "pla-matte"
+    },
+    "susi_petg_generic_04": {
+      "file": "filament/susi_petg_generic_04.json",
+      "material_id": "petg-functional"
+    },
+    "susi_petg_hs_04": {
+      "file": "filament/susi_petg_hs_04.json",
+      "material_id": "petg-hs"
+    },
+    "susi_abs_generic_04": {
+      "file": "filament/susi_abs_generic_04.json",
+      "material_id": "abs-engineering"
+    },
+    "susi_asa_generic_04": {
+      "file": "filament/susi_asa_generic_04.json",
+      "material_id": "asa-outdoor"
+    },
+    "susi_tpu_generic_04": {
+      "file": "filament/susi_tpu_generic_04.json",
+      "material_id": "tpu-95a"
+    },
+    "susi_pacf_generic_04": {
+      "file": "filament/susi_pacf_generic_04.json",
+      "material_id": "pa-cf-nylon"
+    }
+  }
+}

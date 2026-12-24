@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #101010;
+  --bg-surface: #171717;
+  --bg-surface-elevated: #1f1f1f;
+  --border-hairline: #2a2a2a;
+  --border-strong: #3a3a3a;
+  --text-primary: #f6f3ec;
+  --text-secondary: #a8a298;
+  --text-muted: #767169;
+  --accent-orange: #ff641e;
+  --accent-orange-hover: #ff783b;
+  --accent-ink: #101010;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-surface-elevated);
+  --color-hairline: var(--border-hairline);
+  --color-ivory: var(--text-primary);
+  --color-stone: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-signal: var(--accent-orange);
+  --font-sans: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--accent-orange);
+  color: var(--accent-ink);
+}
+
+/* Crisp custom range slider for layer scrubbing */
+input[type="range"].susi-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].susi-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #333333;
+}
+
+input[type="range"].susi-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--accent-orange);
+  border: 2px solid var(--bg-canvas);
+  margin-top: -6px;
+}
+
+input[type="range"].susi-range:focus-visible {
+  outline: 1px solid var(--accent-orange);
+  outline-offset: 6px;
+}
+
+input[type="range"].susi-range::-moz-range-track {
+  height: 2px;
+  background: #333333;
+}
+
+input[type="range"].susi-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--accent-orange);
+  border: 2px solid var(--bg-canvas);
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 1.5px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   LIGHT MODE — Warm Architectural Beige Theme (zero pure white across routes)
+   ============================================================================ */
+html[data-theme="light"] {
+  --bg-canvas: #eae0ce;
+  --bg-surface: #f2e9d8;
+  --bg-surface-elevated: #dfd2bc;
+  --border-hairline: #c8b99f;
+  --border-strong: #ac9c81;
+  --text-primary: #191714;
+  --text-secondary: #4e483e;
+  --text-muted: #6e6659;
+  color-scheme: light;
+}
+
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background-color: #eae0ce !important;
+  color: #191714 !important;
+}
+
+/* Primary dark canvas backgrounds -> warm sandstone beige */
+html[data-theme="light"] .bg-\[\#101010\],
+html[data-theme="light"] .bg-\[\#09090B\],
+html[data-theme="light"] .bg-\[\#0B0B0C\],
+html[data-theme="light"] .bg-\[\#101012\] {
+  background-color: #eae0ce !important;
+}
+
+html[data-theme="light"] .bg-\[\#101010\]\/95 {
+  background-color: rgba(234, 224, 206, 0.94) !important;
+}
+html[data-theme="light"] .bg-\[\#101010\]\/85,
+html[data-theme="light"] .bg-\[\#101010\]\/80,
+html[data-theme="light"] .bg-\[\#0A0A0C\]\/85 {
+  background-color: rgba(234, 224, 206, 0.9) !important;
+}
+html[data-theme="light"] .bg-\[\#101010\]\/65 {
+  background-color: rgba(234, 224, 206, 0.62) !important;
+}
+
+/* Elevated dark cards / surfaces -> soft warm parchment beige (no pure white) */
+html[data-theme="light"] .bg-\[\#141414\],
+html[data-theme="light"] .bg-\[\#141416\],
+html[data-theme="light"] .bg-\[\#141416\]\/95,
+html[data-theme="light"] .bg-\[\#121214\]\/95,
+html[data-theme="light"] .bg-\[\#111113\]\/95,
+html[data-theme="light"] .bg-\[\#111112\],
+html[data-theme="light"] .bg-\[\#121212\],
+html[data-theme="light"] .bg-\[\#131315\]\/70,
+html[data-theme="light"] .bg-\[\#161616\],
+html[data-theme="light"] .bg-\[\#161618\],
+html[data-theme="light"] .bg-\[\#171717\],
+html[data-theme="light"] .bg-\[\#181818\],
+html[data-theme="light"] .bg-\[\#19191B\] {
+  background-color: #f2e9d8 !important;
+}
+
+html[data-theme="light"] .bg-\[\#101216\],
+html[data-theme="light"] .bg-\[\#161920\],
+html[data-theme="light"] .bg-\[\#191512\],
+html[data-theme="light"] .bg-\[\#1B1410\] {
+  background-color: #dfd2bc !important;
+}
+
+html[data-theme="light"] .bg-black\/50,
+html[data-theme="light"] .bg-black\/55,
+html[data-theme="light"] .bg-black\/60,
+html[data-theme="light"] .bg-black\/65,
+html[data-theme="light"] .bg-black\/45,
+html[data-theme="light"] .bg-black\/75 {
+  background-color: rgba(242, 233, 216, 0.88) !important;
+}
+
+/* Keep Print Studio edge shading warm beige in light mode with crisp readability */
+html[data-theme="light"] .from-\[\#080809\]\/85 {
+  --tw-gradient-from: rgba(230, 218, 198, 0.98) !important;
+}
+html[data-theme="light"] .via-\[\#080809\]\/40 {
+  --tw-gradient-via: rgba(230, 218, 198, 0.88) !important;
+}
+html[data-theme="light"] .from-\[\#080809\]\/80 {
+  --tw-gradient-from: rgba(230, 218, 198, 0.88) !important;
+}
+html[data-theme="light"] .via-\[\#080809\]\/30 {
+  --tw-gradient-via: rgba(230, 218, 198, 0.38) !important;
+}
+html[data-theme="light"] .from-\[\#070708\]\/95 {
+  --tw-gradient-from: rgba(230, 218, 198, 0.96) !important;
+}
+html[data-theme="light"] .via-\[\#070708\]\/55 {
+  --tw-gradient-via: rgba(230, 218, 198, 0.62) !important;
+}
+
+/* Primary & secondary light text -> deep espresso charcoal & warm stone ink */
+html[data-theme="light"] .text-\[\#F6F3EC\],
+html[data-theme="light"] .text-white,
+html[data-theme="light"] .text-\[\#E8E4DC\],
+html[data-theme="light"] .text-\[\#E5E2DB\],
+html[data-theme="light"] .text-\[\#D7DCE5\] {
+  color: #191714 !important;
+}
+
+html[data-theme="light"] .text-\[\#D7D2C9\],
+html[data-theme="light"] .text-\[\#C7C2B8\],
+html[data-theme="light"] .text-\[\#B7B2A8\],
+html[data-theme="light"] .text-\[\#A8A298\],
+html[data-theme="light"] .text-\[\#9C978E\] {
+  color: #4e483e !important;
+}
+
+html[data-theme="light"] .text-\[\#8D877E\],
+html[data-theme="light"] .text-\[\#767169\],
+html[data-theme="light"] .text-\[\#5E5A54\] {
+  color: #6e6659 !important;
+}
+
+/* Invert the warm-ivory primary CTA split-button so it pops crisply on warm beige */
+html[data-theme="light"] .bg-\[\#F4F0E8\] {
+  background-color: #191714 !important;
+  border-color: #191714 !important;
+  color: #f2e9d8 !important;
+}
+html[data-theme="light"] .bg-\[\#F4F0E8\] > span:first-child {
+  color: #f2e9d8 !important;
+}
+html[data-theme="light"] .bg-\[\#F4F0E8\] > span:last-child {
+  color: #101010 !important;
+}
+
+/* Keep capability badges crisp charcoal-on-beige in light mode */
+html[data-theme="light"] .bg-\[\#F6F3EC\] {
+  background-color: #191714 !important;
+}
+
+/* Hairline dark borders -> warm taupe-stone dividers */
+html[data-theme="light"] .border-\[\#1D1D1D\],
+html[data-theme="light"] .border-\[\#1D1D20\],
+html[data-theme="light"] .border-\[\#1E1E20\],
+html[data-theme="light"] .border-\[\#202022\],
+html[data-theme="light"] .border-\[\#222222\],
+html[data-theme="light"] .border-\[\#222224\],
+html[data-theme="light"] .border-\[\#222226\],
+html[data-theme="light"] .border-\[\#242424\],
+html[data-theme="light"] .border-\[\#262626\],
+html[data-theme="light"] .border-\[\#2A2A2A\],
+html[data-theme="light"] .border-\[\#2C2C2C\],
+html[data-theme="light"] .border-\[\#2C2C2E\],
+html[data-theme="light"] .border-\[\#2C313A\],
+html[data-theme="light"] .border-\[\#2D2D2D\],
+html[data-theme="light"] .border-\[\#2D2D2F\],
+html[data-theme="light"] .border-\[\#2E2E2E\],
+html[data-theme="light"] .border-\[\#2E2E30\],
+html[data-theme="light"] .border-\[\#303030\],
+html[data-theme="light"] .border-\[\#323232\],
+html[data-theme="light"] .border-\[\#383838\],
+html[data-theme="light"] .border-\[\#3A3A3A\] {
+  border-color: #c8b99f !important;
+}
+
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/12,
+html[data-theme="light"] .border-white\/14,
+html[data-theme="light"] .border-white\/15,
+html[data-theme="light"] .border-white\/20,
+html[data-theme="light"] .border-white\/25 {
+  border-color: rgba(25, 23, 20, 0.2) !important;
+}
+
+/* Progress rails & sliders in Print Studio */
+html[data-theme="light"] .bg-white\/20,
+html[data-theme="light"] .bg-white\/35,
+html[data-theme="light"] .bg-\[\#222226\] {
+  background-color: rgba(25, 23, 20, 0.2) !important;
+}
+
+html[data-theme="light"] .hover\:bg-\[\#1E1E1E\]:hover,
+html[data-theme="light"] .hover\:bg-white\/10:hover {
+  background-color: #dfd2bc !important;
+}
+
+html[data-theme="light"] .hover\:text-white:hover,
+html[data-theme="light"] .hover\:text-\[\#F6F3EC\]:hover {
+  color: #191714 !important;
+}
+
+html[data-theme="light"] input[type="range"].susi-range::-webkit-slider-runnable-track,
+html[data-theme="light"] input[type="range"].susi-range::-moz-range-track {
+  background: #bcae95;
+}

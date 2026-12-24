@@ -1,0 +1,2 @@
+# Optional PostgreSQL driver for production worker daemon mode:
+psycopg[binary]>=3.2.0

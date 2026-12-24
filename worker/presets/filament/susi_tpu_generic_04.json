@@ -1,0 +1,14 @@
+{
+  "type": "filament",
+  "name": "Susi Flexible TPU 95A 0.4",
+  "from": "User",
+  "filament_type": ["TPU"],
+  "filament_density": ["1.21"],
+  "filament_diameter": ["1.75"],
+  "filament_flow_ratio": ["1.00"],
+  "nozzle_temperature": ["225"],
+  "nozzle_temperature_initial_layer": ["225"],
+  "hot_plate_temp": ["45"],
+  "hot_plate_temp_initial_layer": ["45"],
+  "filament_max_volumetric_speed": ["4"]
+}

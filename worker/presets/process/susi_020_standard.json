@@ -1,0 +1,17 @@
+{
+  "type": "process",
+  "name": "0.20mm Standard @SusiLabs",
+  "from": "User",
+  "layer_height": "0.2",
+  "initial_layer_print_height": "0.2",
+  "wall_loops": "3",
+  "top_shell_layers": "4",
+  "bottom_shell_layers": "4",
+  "sparse_infill_density": "15%",
+  "sparse_infill_pattern": "gyroid",
+  "outer_wall_speed": "160",
+  "inner_wall_speed": "240",
+  "sparse_infill_speed": "250",
+  "enable_support": "0",
+  "support_type": "normal(auto)"
+}
