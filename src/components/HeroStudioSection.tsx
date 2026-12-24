@@ -49,8 +49,8 @@ export function HeroStudioSection() {
         }}
       />
 
-      <div className="relative mx-auto flex max-w-[1380px] flex-col justify-center px-5 pb-12 pt-5 sm:px-8 sm:pt-7 lg:min-h-[calc(100dvh-64px)] lg:pb-12 lg:pt-6">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="relative mx-auto flex max-w-[1380px] flex-col justify-between px-5 pb-10 pt-5 sm:px-8 sm:pt-7 lg:min-h-[calc(100dvh-64px)] lg:pb-6 lg:pt-8">
+        <div className="my-auto grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
             <h1 className="text-[48px] font-semibold leading-[0.98] tracking-[-0.035em] text-[#F6F3EC] sm:text-[64px] lg:text-[74px]">
               Your file.
@@ -102,22 +102,22 @@ export function HeroStudioSection() {
           </div>
         </div>
 
-        {/* Dynamic 4-cell architectural spec bar — updates live as you scroll the machine dial! */}
-        <div className="mt-6 grid grid-cols-2 border border-[#222224] bg-[#131315]/70 sm:grid-cols-4 lg:mt-7">
-          {activeStation.specs.map((spec, i) => (
+        {/* Open architectural spec rail sitting cleanly on the drafting grid — synced to machine scroll */}
+        <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-[#242424] pt-5 sm:grid-cols-4 lg:mt-14">
+          {activeStation.specs.map((spec) => (
             <div
               key={`${activeStation.id}-${spec.label}`}
-              className={`px-4 py-3.5 sm:px-5 sm:py-4 ${
-                i % 2 === 1 ? "border-l border-[#222224]" : ""
-              } ${i >= 2 ? "border-t border-[#222224] sm:border-t-0" : ""} ${
-                i > 0 ? "sm:border-l sm:border-[#222224]" : ""
-              }`}
+              className="relative border-l border-[#242424] pl-3.5"
             >
+              <span
+                aria-hidden="true"
+                className="absolute -left-[1px] top-0 h-3 w-[1.5px] bg-[#FF641E]"
+              />
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#767169]">
                 <span className="mr-1.5 text-[#FF641E]">{spec.index}</span>
                 {spec.label}
               </p>
-              <p className="mt-1.5 text-sm font-medium text-[#F6F3EC]">
+              <p className="mt-1.5 text-[13px] font-medium tracking-[-0.01em] text-[#E8E4DC] sm:text-sm">
                 {spec.value}
               </p>
             </div>
