@@ -21,10 +21,10 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#242424] bg-[#101010]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href="/"
-          className="flex items-center gap-3 text-[#F6F3EC] transition-opacity hover:opacity-80"
+          className="flex shrink-0 items-center gap-3 text-[#FF641E] transition-opacity hover:opacity-85"
           aria-label={`${siteConfig.name} home`}
         >
           {siteConfig.logoPath ? (
@@ -32,24 +32,27 @@ export function SiteHeader() {
             <img
               src={siteConfig.logoPath}
               alt={siteConfig.name}
-              className="h-6 w-auto"
+              className="h-7 w-auto"
             />
           ) : (
-            <span className="text-[13px] font-semibold tracking-[0.22em] text-[#F6F3EC]">
+            <span className="text-[17px] font-bold tracking-[0.2em] text-[#FF641E] sm:text-[18px]">
               {siteConfig.wordmark}
             </span>
           )}
         </Link>
 
-        {/* Desktop navigation */}
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        {/* Desktop navigation — spread evenly across the full bar */}
+        <nav
+          aria-label="Primary"
+          className="hidden flex-1 items-center justify-evenly md:flex"
+        >
           {NAV_LINKS.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm tracking-[-0.01em] transition-colors ${
+                className={`susi-underline inline-block text-sm tracking-[-0.01em] transition-colors ${
                   active
                     ? "text-[#F6F3EC]"
                     : "text-[#A8A298] hover:text-[#F6F3EC]"
@@ -59,6 +62,10 @@ export function SiteHeader() {
               </Link>
             );
           })}
+        </nav>
+
+        {/* Desktop theme icon button anchored in the right corner */}
+        <div className="hidden shrink-0 items-center md:flex">
           <button
             type="button"
             onClick={toggleTheme}
@@ -68,21 +75,15 @@ export function SiteHeader() {
             title={
               theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
             }
-            className="inline-flex h-9 items-center gap-1.5 border border-[#2C2C2E] bg-[#161618] px-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#C7C2B8] transition-colors hover:border-[#FF641E] hover:text-[#F6F3EC]"
+            className="inline-flex h-9 w-9 items-center justify-center border border-[#2C2C2E] bg-[#161618] text-[#FF641E] transition-colors hover:border-[#FF641E]"
           >
             {theme === "dark" ? (
-              <>
-                <Sun className="h-3.5 w-3.5 text-[#FF641E]" />
-                <span>Light</span>
-              </>
+              <Sun className="h-4 w-4 text-[#FF641E]" />
             ) : (
-              <>
-                <Moon className="h-3.5 w-3.5 text-[#FF641E]" />
-                <span>Dark</span>
-              </>
+              <Moon className="h-4 w-4 text-[#FF641E]" />
             )}
           </button>
-        </nav>
+        </div>
 
         {/* Mobile actions */}
         <div className="flex items-center gap-2 md:hidden">
@@ -92,12 +93,12 @@ export function SiteHeader() {
             aria-label={
               theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
             }
-            className="inline-flex h-8 w-8 items-center justify-center border border-[#2C2C2E] bg-[#161618] text-[#F6F3EC]"
+            className="inline-flex h-9 w-9 items-center justify-center border border-[#2C2C2E] bg-[#161618] text-[#FF641E]"
           >
             {theme === "dark" ? (
-              <Sun className="h-3.5 w-3.5 text-[#FF641E]" />
+              <Sun className="h-4 w-4 text-[#FF641E]" />
             ) : (
-              <Moon className="h-3.5 w-3.5 text-[#FF641E]" />
+              <Moon className="h-4 w-4 text-[#FF641E]" />
             )}
           </button>
           <button
