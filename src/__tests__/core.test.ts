@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_PRICING_CONFIG } from "@/config/pricing";
+import {
+  isLocalDevHost,
+  normalizeHostname,
+  verifyCloudflareAccessRequest,
+} from "@/lib/cloudflareAccess";
 import { calculateEstimateINR, formatDuration, formatINR } from "@/lib/pricingEngine";
 import {
   createBracketOverhangGeometry,
@@ -277,5 +282,53 @@ describe("Print Studio Helix Shade & OrcaSlicer Toolpath Playback", () => {
     expect(pillarPt.z).toBeGreaterThan(15);
     expect(pillarPt.z).toBeLessThan(30);
     expect(pillarPt.x).toBeLessThan(10);
+  });
+});
+
+describe("Private Admin Subdomain & Cloudflare Access Guard", () => {
+  it("normalizes hostnames with ports and forwarded chains cleanly", () => {
+    expect(normalizeHostname("OPS.SusiLabs.in:443")).toBe("ops.susilabs.in");
+    expect(normalizeHostname("ops.susilabs.in, 10.0.0.1")).toBe("ops.susilabs.in");
+    expect(isLocalDevHost(normalizeHostname("localhost:3000"))).toBe(true);
+    expect(isLocalDevHost(normalizeHostname("susilabs.in"))).toBe(false);
+  });
+
+  it("blocks requests without Cloudflare Access headers when required and enforces email allowlist", async () => {
+    const missing = await verifyCloudflareAccessRequest(new Headers(), {
+      required: true,
+      teamDomain: "",
+      audienceTag: "",
+      allowedEmails: ["susilabs.global@gmail.com"],
+    });
+    expect(missing.ok).toBe(false);
+
+    const wrongUser = await verifyCloudflareAccessRequest(
+      new Headers({
+        "cf-access-jwt-assertion": "header.payload.sig",
+        "cf-access-authenticated-user-email": "stranger@example.com",
+      }),
+      {
+        required: true,
+        teamDomain: "",
+        audienceTag: "",
+        allowedEmails: ["susilabs.global@gmail.com"],
+      }
+    );
+    expect(wrongUser.ok).toBe(false);
+
+    const allowed = await verifyCloudflareAccessRequest(
+      new Headers({
+        "cf-access-jwt-assertion": "header.payload.sig",
+        "cf-access-authenticated-user-email": "susilabs.global@gmail.com",
+      }),
+      {
+        required: true,
+        teamDomain: "",
+        audienceTag: "",
+        allowedEmails: ["susilabs.global@gmail.com"],
+      }
+    );
+    expect(allowed.ok).toBe(true);
+    expect(allowed.email).toBe("susilabs.global@gmail.com");
   });
 });

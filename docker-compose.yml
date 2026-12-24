@@ -1,0 +1,83 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: susilabs
+      POSTGRES_USER: susilabs
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/migrations/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U susilabs -d susilabs"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: susilabs-studio:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Bind strictly to loopback on the host; public traffic enters only via Cloudflare Tunnel
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://susilabs.in}
+      NEXT_PUBLIC_WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-}
+      DATABASE_URL: postgresql://susilabs:${POSTGRES_PASSWORD}@postgres:5432/susilabs
+      PRIVATE_STORAGE_DIR: /data/storage
+      FILE_TOKEN_SECRET: ${FILE_TOKEN_SECRET:?Set FILE_TOKEN_SECRET in .env}
+      # Private Admin Subdomain + Cloudflare Access Protection
+      ADMIN_SUBDOMAIN_HOST: ${ADMIN_SUBDOMAIN_HOST:-ops.susilabs.in}
+      CF_ACCESS_REQUIRED: ${CF_ACCESS_REQUIRED:-true}
+      CF_ACCESS_TEAM_DOMAIN: ${CF_ACCESS_TEAM_DOMAIN:?Set CF_ACCESS_TEAM_DOMAIN in .env}
+      CF_ACCESS_AUD: ${CF_ACCESS_AUD:?Set CF_ACCESS_AUD in .env}
+      CF_ACCESS_ALLOWED_EMAILS: ${CF_ACCESS_ALLOWED_EMAILS:-susilabs.global@gmail.com}
+      # Second-layer Admin Panel Credentials
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-studio}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:?Set ADMIN_PASSWORD_HASH in .env}
+      ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET:?Set ADMIN_SESSION_SECRET in .env}
+      # OrcaSlicer & Pricing
+      ORCA_SLICER_PATH: /usr/local/bin/orca-slicer-headless
+      ORCA_PRESETS_DIR: /app/worker/presets
+      SUSI_PRODUCTION_RATES_CONFIRMED: ${SUSI_PRODUCTION_RATES_CONFIRMED:-true}
+      SUSI_INR_PER_HOUR: ${SUSI_INR_PER_HOUR:-180}
+      FILE_RETENTION_DAYS: ${FILE_RETENTION_DAYS:-30}
+    volumes:
+      - studio_storage:/data/storage
+
+  worker:
+    image: susilabs-studio:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      web:
+        condition: service_started
+    command: ["python3", "worker/slice_worker.py", "--daemon"]
+    environment:
+      DATABASE_URL: postgresql://susilabs:${POSTGRES_PASSWORD}@postgres:5432/susilabs
+      PRIVATE_STORAGE_DIR: /data/storage
+      ORCA_SLICER_PATH: /usr/local/bin/orca-slicer-headless
+      ORCA_PRESETS_DIR: /app/worker/presets
+      ORCA_WORKER_TIMEOUT_SECONDS: ${ORCA_WORKER_TIMEOUT_SECONDS:-180}
+      ORCA_WORKER_MAX_TRIANGLES: ${ORCA_WORKER_MAX_TRIANGLES:-}
+    volumes:
+      - studio_storage:/data/storage
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    depends_on:
+      - web
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in .env}
+
+volumes:
+  pgdata:
+  studio_storage:

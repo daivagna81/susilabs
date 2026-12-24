@@ -591,7 +591,7 @@ export async function getActivePricingConfig(): Promise<PricingConfig> {
   const pool = getPgPool();
   if (pool) {
     const res = await pool.query(
-      `SELECT config_json FROM pricing_config ORDER BY updated_at DESC LIMIT 1`
+      `SELECT config_json FROM pricing_config WHERE version <> 'material-colors-v1' ORDER BY updated_at DESC LIMIT 1`
     );
     if (res.rowCount && res.rowCount > 0) {
       return { ...DEFAULT_PRICING_CONFIG, ...res.rows[0].config_json };

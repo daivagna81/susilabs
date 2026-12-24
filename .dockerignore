@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+.git/
+.susi-data/
+.env
+.env.local
+.env.*.local
+worker/.venv/
+worker/__pycache__/
+worker/tmp/
+*.log
+.DS_Store
+medieval_knight.stl
+public/models/medieval_knight.stl
+Susi-Labs-Print-Studio/
+Susi-Labs-Antigravity.md
+HANDOVER.md
+New Text Document.txt

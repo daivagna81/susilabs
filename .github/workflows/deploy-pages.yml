@@ -41,8 +41,8 @@ jobs:
             echo "NEXT_PUBLIC_BASE_PATH=/${REPO_NAME}" >> "$GITHUB_ENV"
           fi
           echo "GITHUB_PAGES=true" >> "$GITHUB_ENV"
-          # Remove server-only API routes & local admin panel ONLY inside the CI build workspace
-          rm -rf src/app/api src/app/admin
+          # Remove server-only API routes, middleware & admin panel ONLY inside the CI build workspace
+          rm -rf src/app/api src/app/admin src/middleware.ts
 
       - name: Build static site
         run: npm run build

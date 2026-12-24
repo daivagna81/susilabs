@@ -170,10 +170,19 @@ html[data-theme="light"] .bg-\[\#19191B\] {
   background-color: #f2e9d8 !important;
 }
 
+/* Form inputs, dropzones, and active field wells -> soft cream-beige for crisp contrast */
+html[data-theme="light"] .bg-\[\#151515\] {
+  background-color: #f8f1e3 !important;
+  color: #191714 !important;
+}
+
 html[data-theme="light"] .bg-\[\#101216\],
 html[data-theme="light"] .bg-\[\#161920\],
+html[data-theme="light"] .bg-\[\#161412\],
 html[data-theme="light"] .bg-\[\#191512\],
-html[data-theme="light"] .bg-\[\#1B1410\] {
+html[data-theme="light"] .bg-\[\#1A130F\]\/95,
+html[data-theme="light"] .bg-\[\#1B1410\],
+html[data-theme="light"] .bg-\[\#1E1E1E\] {
   background-color: #dfd2bc !important;
 }
 
@@ -229,22 +238,28 @@ html[data-theme="light"] .text-\[\#5E5A54\] {
   color: #6e6659 !important;
 }
 
-/* Invert the warm-ivory primary CTA split-button so it pops crisply on warm beige */
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #847a6a !important;
+}
+
+/* Warm cream-beige primary split-button with bold ink border & signal-orange arrow cap */
 html[data-theme="light"] .bg-\[\#F4F0E8\] {
-  background-color: #191714 !important;
+  background-color: #f8f1e3 !important;
   border-color: #191714 !important;
-  color: #f2e9d8 !important;
+  color: #191714 !important;
 }
 html[data-theme="light"] .bg-\[\#F4F0E8\] > span:first-child {
-  color: #f2e9d8 !important;
+  color: #191714 !important;
 }
 html[data-theme="light"] .bg-\[\#F4F0E8\] > span:last-child {
   color: #101010 !important;
 }
 
-/* Keep capability badges crisp charcoal-on-beige in light mode */
+/* Capability badges -> refined warm sand pill with crisp border instead of stark black */
 html[data-theme="light"] .bg-\[\#F6F3EC\] {
-  background-color: #191714 !important;
+  background-color: #dfd2bc !important;
+  color: #c8440a !important;
 }
 
 /* Hairline dark borders -> warm taupe-stone dividers */
@@ -267,9 +282,12 @@ html[data-theme="light"] .border-\[\#2E2E2E\],
 html[data-theme="light"] .border-\[\#2E2E30\],
 html[data-theme="light"] .border-\[\#303030\],
 html[data-theme="light"] .border-\[\#323232\],
+html[data-theme="light"] .border-\[\#343434\],
+html[data-theme="light"] .border-\[\#35353A\],
 html[data-theme="light"] .border-\[\#383838\],
-html[data-theme="light"] .border-\[\#3A3A3A\] {
-  border-color: #c8b99f !important;
+html[data-theme="light"] .border-\[\#3A3A3A\],
+html[data-theme="light"] .border-\[\#444444\] {
+  border-color: #c2b296 !important;
 }
 
 html[data-theme="light"] .border-white\/10,
