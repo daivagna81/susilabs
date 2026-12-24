@@ -82,13 +82,6 @@ export function SiteHeader() {
               </>
             )}
           </button>
-          <Link
-            href="/print"
-            className="group inline-flex h-9 items-center gap-2.5 border border-[#323232] bg-[#171717] px-3.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#F6F3EC] transition-colors hover:border-[#FF641E] hover:bg-[#1E1E1E]"
-          >
-            <span className="h-1.5 w-1.5 bg-[#FF641E] transition-transform group-hover:scale-125" />
-            <span>Print Studio</span>
-          </Link>
         </nav>
 
         {/* Mobile actions */}
@@ -107,13 +100,6 @@ export function SiteHeader() {
               <Moon className="h-3.5 w-3.5 text-[#FF641E]" />
             )}
           </button>
-          <Link
-            href="/print"
-            className="inline-flex h-8 items-center gap-1.5 border border-[#323232] bg-[#171717] px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-[#F6F3EC]"
-          >
-            <span className="h-1.5 w-1.5 bg-[#FF641E]" />
-            Studio
-          </Link>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -148,13 +134,6 @@ export function SiteHeader() {
                 </Link>
               );
             })}
-            <Link
-              href="/print"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex h-11 items-center justify-center bg-[#FF641E] px-4 text-sm font-semibold text-[#101010]"
-            >
-              Open Print Studio
-            </Link>
           </div>
         </nav>
       )}
