@@ -40,7 +40,7 @@ export function LaserCutterMachine({ isActive = true }: { isActive?: boolean }) 
   });
 
   return (
-    <group name="LaserCutter_Root" position={[0, 1.35, 0]}>
+    <group name="LaserCutter_Root" position={[0, 0, 0]}>
       {/* 4 rubber isolation feet */}
       {[
         [-2.25, 0.08, 1.45],

@@ -50,8 +50,13 @@ const HERO_RIG_Y = -3.45;
 // Circular arc radius calibrated so at rest strictly 1 machine sits front-and-center
 // (neighbors sit cleanly outside the frustum at ±90°), while during scroll the outgoing
 // and incoming machines smoothly sweep across the arc in unison with the 2D wheel!
-const DIAL_RADIUS = 10.6;
+const DIAL_RADIUS = 11.4;
 const DIAL_CENTER_Z = -DIAL_RADIUS;
+
+// Per-station visual framing so all 4 machines fill the showcase box with equal hero presence
+const SLOT_HERO_SCALES = [1.0, 1.2, 1.74, 1.5] as const;
+const SLOT_HERO_BASE_Y = [0.0, -0.22, 0.72, 0.0] as const;
+const SLOT_HERO_PITCH_X = [0.0, 0.0, 0.22, 0.1] as const;
 const PRINT_CYCLE_SECONDS = 22 / DEFAULT_DEMO_SPEED;
 const PAUSE_AT_TOP_SECONDS = 1.8;
 
@@ -195,9 +200,13 @@ function HeroCircularDialInner({
       const frontness = Math.max(0, cosA);
       const popEase = frontness * frontness * (3 - 2 * frontness);
 
-      // Pop up smoothly from 0.64 as it sweeps along the circular arc from left/right into full 1.0 focus
-      const s = THREE.MathUtils.lerp(0.64, 1.0, popEase);
-      const popY = -0.38 * (1 - popEase);
+      // Pop up smoothly into each machine's calibrated full-frame hero scale
+      const heroScale = SLOT_HERO_SCALES[i] ?? 1.0;
+      const baseY = SLOT_HERO_BASE_Y[i] ?? 0.0;
+      const pitchX = SLOT_HERO_PITCH_X[i] ?? 0.0;
+
+      const s = THREE.MathUtils.lerp(heroScale * 0.64, heroScale, popEase);
+      const popY = baseY - 0.38 * (1 - popEase);
 
       slotScales[i] = s;
       slotPopYs[i] = popY;
@@ -211,7 +220,8 @@ function HeroCircularDialInner({
         );
         grp.scale.setScalar(s);
         const breath = Math.sin(state.clock.elapsedTime * 0.42) * 0.06 * popEase;
-        const baseTurn = i === 2 || i === 3 ? -0.3 : -0.18;
+        const baseTurn = i === 2 ? -0.24 : i === 3 ? -0.28 : -0.18;
+        grp.rotation.x = pitchX * popEase;
         grp.rotation.y = baseTurn * popEase - Math.sin(worldAngle) * 0.35 + breath;
         // Hide neighbors cleanly when parked at ±90° (strictly 1 machine at full display!),
         // while keeping them visible throughout the active circular arc sweep!

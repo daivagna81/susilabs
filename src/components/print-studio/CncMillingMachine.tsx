@@ -42,7 +42,7 @@ export function CncMillingMachine({ isActive = true }: { isActive?: boolean }) {
   });
 
   return (
-    <group name="CncMill_Root" position={[0, 0.9, 0]}>
+    <group name="CncMill_Root" position={[0, 0, 0]}>
       {/* Heavy cast base rails & feet */}
       {[
         [-1.95, 0.1, 1.55],
