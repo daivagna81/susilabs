@@ -51,11 +51,7 @@ export function HeroStudioSection() {
 
       <div className="relative mx-auto max-w-[1380px] px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:pb-24 lg:pt-16">
         {/* Quiet studio telemetry rail */}
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#202022] pb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#767169]">
-          <div className="flex items-center gap-2.5 text-[#A8A298]">
-            <span className="h-1.5 w-1.5 bg-[#FF641E]" aria-hidden="true" />
-            <span>Susi Labs · Independent Digital Fabrication Studio</span>
-          </div>
+        <div className="mb-10 flex items-center justify-end border-b border-[#202022] pb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#767169]">
           <span className="hidden sm:inline">
             3D PRINTER · RESIN PRINTER · LASER · MILLING
           </span>
@@ -79,7 +75,7 @@ export function HeroStudioSection() {
             <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
               <Link
                 href="/print"
-                className="group inline-flex h-[52px] items-stretch border border-[#F4F0E8] bg-[#F4F0E8] text-[#101010] transition-colors hover:border-[#FF641E]"
+                className="susi-primary-cta group inline-flex h-[52px] items-stretch border border-[#38383C] bg-[#161618] text-[#F6F3EC] transition-colors hover:border-[#FF641E]"
               >
                 <span className="flex items-center px-5 text-sm font-semibold tracking-[-0.01em]">
                   Upload a model

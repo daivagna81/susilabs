@@ -123,7 +123,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center lg:col-span-5 lg:justify-end">
               <Link
                 href="/print"
-                className="group inline-flex h-[50px] items-stretch border border-[#F4F0E8] bg-[#F4F0E8] text-[#101010] transition-colors hover:border-[#FF641E]"
+                className="susi-primary-cta group inline-flex h-[50px] items-stretch border border-[#38383C] bg-[#161618] text-[#F6F3EC] transition-colors hover:border-[#FF641E]"
               >
                 <span className="flex items-center px-5 text-sm font-semibold tracking-[-0.01em]">
                   Upload a model

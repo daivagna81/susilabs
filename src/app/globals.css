@@ -243,15 +243,18 @@ html[data-theme="light"] textarea::placeholder {
   color: #847a6a !important;
 }
 
-/* Warm cream-beige primary split-button with bold ink border & signal-orange arrow cap */
+/* Warm cream-beige primary split-button in Light Mode (stays sleek dark charcoal in Night Mode) */
+html[data-theme="light"] .susi-primary-cta,
 html[data-theme="light"] .bg-\[\#F4F0E8\] {
   background-color: #f8f1e3 !important;
   border-color: #191714 !important;
   color: #191714 !important;
 }
+html[data-theme="light"] .susi-primary-cta > span:first-child,
 html[data-theme="light"] .bg-\[\#F4F0E8\] > span:first-child {
   color: #191714 !important;
 }
+html[data-theme="light"] .susi-primary-cta > span:last-child,
 html[data-theme="light"] .bg-\[\#F4F0E8\] > span:last-child {
   color: #101010 !important;
 }

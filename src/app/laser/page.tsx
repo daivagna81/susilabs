@@ -37,7 +37,7 @@ export default function LaserCuttingPage() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/idea?service=laser-cutting"
-              className="group inline-flex h-[50px] items-stretch border border-[#F4F0E8] bg-[#F4F0E8] text-[#101010] transition-colors hover:border-[#FF641E]"
+              className="susi-primary-cta group inline-flex h-[50px] items-stretch border border-[#38383C] bg-[#161618] text-[#F6F3EC] transition-colors hover:border-[#FF641E]"
             >
               <span className="flex items-center px-5 text-sm font-semibold">
                 Request laser quote
