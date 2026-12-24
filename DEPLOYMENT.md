@@ -1,9 +1,28 @@
 # Susi Labs — Production Docker + Private Admin Subdomain Deployment
 
-This stack runs **Next.js**, **PostgreSQL 16**, **real headless Linux OrcaSlicer**, and a **Cloudflare Zero Trust Tunnel** with zero exposed firewall ports.
+This stack runs **Next.js**, **PostgreSQL 16**, **real headless Linux OrcaSlicer** (auto-detecting **ARM64** for Oracle Cloud Always Free Ampere A1 and **x86_64** for Azure/Hetzner/DigitalOcean), and a **Cloudflare Zero Trust Tunnel** with zero exposed firewall ports.
 
 - **Public site:** `https://susilabs.in` (`/admin` and `/api/admin/*` return **404 Not Found**)
 - **Private Admin Panel:** `https://ops.susilabs.in` (served directly at `/`, protected by **Cloudflare Access** RS256 JWT verification **plus** your studio admin password)
+
+---
+
+## 0. Create an Oracle Cloud Always Free VM (Optional — \$0/mo)
+
+1. Sign up at [cloud.oracle.com](https://cloud.oracle.com) (choose Home Region **India West (Mumbai)** or **India South (Hyderabad)**).
+2. Go to **Compute → Instances → Create Instance**:
+   - **Image:** `Canonical Ubuntu 24.04` (ARM64)
+   - **Shape:** **Ampere → `VM.Standard.A1.Flex`** → set **2–4 OCPUs** and **12–24 GB RAM** (all within Always Free limits!)
+   - **Boot volume:** `100 GB` (Always Free includes up to 200 GB total)
+   - Download your **SSH private key** and click **Create**.
+   *(If Mumbai/Hyderabad says "Out of host capacity", upgrade the account to Pay-As-You-Go — staying within ≤ 4 OCPUs / ≤ 24 GB RAM / ≤ 200 GB storage still bills ₹0/month.)*
+3. SSH into the VM and install Docker:
+   ```bash
+   ssh -i your-key.key ubuntu@<VM_PUBLIC_IP>
+   curl -fsSL https://get.docker.com | sudo sh
+   sudo usermod -aG docker $USER
+   newgrp docker
+   ```
 
 ---
 

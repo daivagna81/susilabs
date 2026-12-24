@@ -59,18 +59,22 @@ WORKDIR /app
 COPY worker/requirements.txt ./worker/requirements.txt
 RUN pip3 install --no-cache-dir --break-system-packages -r worker/requirements.txt
 
-# Download & extract official OrcaSlicer Linux AppImage (extracted so FUSE is not required at runtime)
+# Download & extract official OrcaSlicer Linux AppImage (auto-detects amd64 vs arm64/Oracle Ampere)
 RUN set -eux; \
     mkdir -p /opt/orcaslicer; \
     URL="${ORCA_APPIMAGE_URL}"; \
     if [ -z "${URL}" ]; then \
-      URL="$(python3 -c 'import json, urllib.request; \
+      URL="$(python3 -c 'import json, platform, urllib.request; \
+        arch = platform.machine().lower(); \
+        want_arm = arch in ("aarch64", "arm64"); \
         req = urllib.request.Request("https://api.github.com/repos/OrcaSlicer/OrcaSlicer/releases/latest", headers={"User-Agent": "susi-labs-docker"}); \
         data = json.loads(urllib.request.urlopen(req, timeout=30).read().decode()); \
-        assets = [a["browser_download_url"] for a in data.get("assets", []) if a["name"].endswith(".AppImage") and "Ubuntu2404" in a["name"] and "aarch64" not in a["name"] and "arm64" not in a["name"]]; \
+        assets = [a["browser_download_url"] for a in data.get("assets", []) \
+          if a["name"].endswith(".AppImage") and "Ubuntu2404" in a["name"] \
+          and (("aarch64" in a["name"].lower() or "arm64" in a["name"].lower()) == want_arm)]; \
         print(assets[0] if assets else "")')"; \
     fi; \
-    test -n "${URL}" || (echo "Failed to resolve OrcaSlicer Ubuntu2404 AppImage URL. Pass --build-arg ORCA_APPIMAGE_URL=..." && exit 1); \
+    test -n "${URL}" || (echo "Failed to resolve OrcaSlicer Ubuntu2404 AppImage URL for $(uname -m). Pass --build-arg ORCA_APPIMAGE_URL=..." && exit 1); \
     curl -fL "${URL}" -o /opt/orcaslicer/OrcaSlicer.AppImage; \
     chmod +x /opt/orcaslicer/OrcaSlicer.AppImage; \
     cd /opt/orcaslicer; \
