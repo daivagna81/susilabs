@@ -49,15 +49,8 @@ export function HeroStudioSection() {
         }}
       />
 
-      <div className="relative mx-auto max-w-[1380px] px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:pb-24 lg:pt-16">
-        {/* Quiet studio telemetry rail */}
-        <div className="mb-10 flex items-center justify-end border-b border-[#202022] pb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#767169]">
-          <span className="hidden sm:inline">
-            3D PRINTER · RESIN PRINTER · LASER · MILLING
-          </span>
-        </div>
-
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="relative mx-auto max-w-[1380px] px-5 pb-14 pt-6 sm:px-8 sm:pt-8 lg:pb-16 lg:pt-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
             <h1 className="text-[48px] font-semibold leading-[0.98] tracking-[-0.035em] text-[#F6F3EC] sm:text-[64px] lg:text-[76px]">
               Your file.
@@ -110,7 +103,7 @@ export function HeroStudioSection() {
         </div>
 
         {/* Dynamic 4-cell architectural spec bar — updates live as you scroll the machine dial! */}
-        <div className="mt-14 grid grid-cols-2 border border-[#222224] bg-[#131315]/70 sm:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 border border-[#222224] bg-[#131315]/70 sm:grid-cols-4 lg:mt-10">
           {activeStation.specs.map((spec, i) => (
             <div
               key={`${activeStation.id}-${spec.label}`}
