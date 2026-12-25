@@ -19,7 +19,7 @@ export default function ContactPage() {
 
   return (
     <div className="bg-[#101010] text-[#F6F3EC]">
-      <section className="mx-auto max-w-[1380px] px-5 pb-14 pt-6 sm:px-8 sm:pt-8 lg:pb-20 lg:pt-8">
+      <section className="mx-auto max-w-[1380px] px-5 pb-14 pt-6 sm:px-8 sm:pt-8 lg:min-h-[calc(100dvh-64px)] lg:pb-20 lg:pt-8">
         <div className="max-w-2xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FF641E]">
             Direct Studio Contact
