@@ -15,7 +15,7 @@ export default async function MaterialsPage() {
   const materials = await getMaterialsWithActiveColors();
 
   return (
-    <div className="mx-auto max-w-[1380px] px-5 py-14 sm:px-8 lg:py-20">
+    <div className="mx-auto max-w-[1380px] px-5 pb-14 pt-6 sm:px-8 sm:pt-8 lg:pb-20 lg:pt-8">
       <div className="max-w-2xl">
         <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#767169]">
           Shared Studio Inventory

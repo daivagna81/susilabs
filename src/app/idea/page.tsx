@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function StartWithIdeaPage() {
   return (
-    <div className="mx-auto max-w-[1380px] px-5 py-14 sm:px-8 lg:py-20">
+    <div className="mx-auto max-w-[1380px] px-5 pb-12 pt-5 sm:px-8 sm:pt-7 lg:pb-16 lg:pt-7">
       <div className="grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FF641E]">
