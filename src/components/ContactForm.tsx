@@ -112,11 +112,11 @@ export function ContactForm({ initialMaterialHint = "" }: ContactFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
       {errorMessage && (
         <div
           role="alert"
-          className="border border-[#FF641E] bg-[#1B1410] px-4 py-3 text-sm text-[#F6F3EC]"
+          className="border border-[#FF641E] bg-[#1B1410] px-4 py-2.5 text-sm text-[#F6F3EC]"
         >
           {errorMessage}
         </div>
@@ -130,7 +130,7 @@ export function ContactForm({ initialMaterialHint = "" }: ContactFormProps) {
         >
           Reference image, drawing, or brief (optional)
         </label>
-        <div className="mt-2 border border-dashed border-[#343434] bg-[#151515] p-5">
+        <div className="mt-1.5 border border-dashed border-[#343434] bg-[#151515] px-4 py-3">
           {file ? (
             <div className="flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-2.5 text-sm text-[#F6F3EC]">
@@ -191,16 +191,16 @@ export function ContactForm({ initialMaterialHint = "" }: ContactFormProps) {
         <textarea
           id="brief-description"
           required
-          rows={4}
+          rows={3}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Describe what the part does, what it attaches to, or the finish you have in mind. No CAD jargon needed."
-          className="mt-2 w-full border border-[#2E2E2E] bg-[#151515] px-3.5 py-3 text-sm text-[#F6F3EC] placeholder:text-[#66615B] focus:border-[#FF641E] focus:outline-none"
+          className="mt-1.5 w-full border border-[#2E2E2E] bg-[#151515] px-3.5 py-2.5 text-sm text-[#F6F3EC] placeholder:text-[#66615B] focus:border-[#FF641E] focus:outline-none"
         />
       </div>
 
       {/* Dimensions, Quantity, Deadline */}
-      <div className="grid gap-5 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-3">
         <div>
           <label
             htmlFor="brief-dims"
@@ -214,7 +214,7 @@ export function ContactForm({ initialMaterialHint = "" }: ContactFormProps) {
             value={approximateDimensions}
             onChange={(e) => setApproximateDimensions(e.target.value)}
             placeholder="e.g. 120 × 80 × 40 mm"
-            className="mt-2 h-11 w-full border border-[#2E2E2E] bg-[#151515] px-3.5 font-mono text-xs text-[#F6F3EC] placeholder:text-[#66615B] focus:border-[#FF641E] focus:outline-none"
+            className="mt-1.5 h-10 w-full border border-[#2E2E2E] bg-[#151515] px-3.5 font-mono text-xs text-[#F6F3EC] placeholder:text-[#66615B] focus:border-[#FF641E] focus:outline-none"
           />
         </div>
         <div>
@@ -231,7 +231,7 @@ export function ContactForm({ initialMaterialHint = "" }: ContactFormProps) {
             max={10000}
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
-            className="mt-2 h-11 w-full border border-[#2E2E2E] bg-[#151515] px-3.5 font-mono text-xs text-[#F6F3EC] focus:border-[#FF641E] focus:outline-none"
+            className="mt-1.5 h-10 w-full border border-[#2E2E2E] bg-[#151515] px-3.5 font-mono text-xs text-[#F6F3EC] focus:border-[#FF641E] focus:outline-none"
           />
         </div>
         <div>
@@ -246,7 +246,7 @@ export function ContactForm({ initialMaterialHint = "" }: ContactFormProps) {
             type="date"
             value={deadline}
             onChange={(e) => setDeadline(e.target.value)}
-            className="mt-2 h-11 w-full border border-[#2E2E2E] bg-[#151515] px-3.5 font-mono text-xs text-[#F6F3EC] focus:border-[#FF641E] focus:outline-none"
+            className="mt-1.5 h-10 w-full border border-[#2E2E2E] bg-[#151515] px-3.5 font-mono text-xs text-[#F6F3EC] focus:border-[#FF641E] focus:outline-none"
           />
         </div>
       </div>
@@ -264,13 +264,13 @@ export function ContactForm({ initialMaterialHint = "" }: ContactFormProps) {
             type="text"
             value={materialHint}
             onChange={(e) => setMaterialHint(e.target.value)}
-            className="mt-2 h-11 w-full border border-[#2E2E2E] bg-[#151515] px-3.5 text-sm text-[#F6F3EC] focus:border-[#FF641E] focus:outline-none"
+            className="mt-1.5 h-10 w-full border border-[#2E2E2E] bg-[#151515] px-3.5 text-sm text-[#F6F3EC] focus:border-[#FF641E] focus:outline-none"
           />
         </div>
       )}
 
       {/* Name & Reply Method */}
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label
             htmlFor="brief-name"
@@ -285,7 +285,7 @@ export function ContactForm({ initialMaterialHint = "" }: ContactFormProps) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Full name"
-            className="mt-2 h-11 w-full border border-[#2E2E2E] bg-[#151515] px-3.5 text-sm text-[#F6F3EC] placeholder:text-[#66615B] focus:border-[#FF641E] focus:outline-none"
+            className="mt-1.5 h-10 w-full border border-[#2E2E2E] bg-[#151515] px-3.5 text-sm text-[#F6F3EC] placeholder:text-[#66615B] focus:border-[#FF641E] focus:outline-none"
           />
         </div>
 
@@ -293,14 +293,14 @@ export function ContactForm({ initialMaterialHint = "" }: ContactFormProps) {
           <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#A8A298]">
             Preferred reply method
           </span>
-          <div className="mt-2 flex gap-2">
+          <div className="mt-1.5 flex gap-2">
             {(["email", "phone", ...(whatsappEnabled ? ["whatsapp"] : [])] as const).map(
               (method) => (
                 <button
                   key={method}
                   type="button"
                   onClick={() => setReplyMethod(method as "email" | "phone" | "whatsapp")}
-                  className={`h-11 flex-1 border text-xs font-medium capitalize transition-colors ${
+                  className={`h-10 flex-1 border text-xs font-medium capitalize transition-colors ${
                     replyMethod === method
                       ? "border-[#FF641E] bg-[#FF641E] font-semibold text-[#101010]"
                       : "border-[#2E2E2E] bg-[#151515] text-[#A8A298] hover:text-[#F6F3EC]"
@@ -330,21 +330,23 @@ export function ContactForm({ initialMaterialHint = "" }: ContactFormProps) {
           placeholder={
             replyMethod === "email" ? "you@domain.com" : "+91 98XXX XXXXX"
           }
-          className="mt-2 h-11 w-full border border-[#2E2E2E] bg-[#151515] px-3.5 text-sm text-[#F6F3EC] placeholder:text-[#66615B] focus:border-[#FF641E] focus:outline-none"
+          className="mt-1.5 h-10 w-full border border-[#2E2E2E] bg-[#151515] px-3.5 text-sm text-[#F6F3EC] placeholder:text-[#66615B] focus:border-[#FF641E] focus:outline-none"
         />
       </div>
 
-      <p className="text-xs leading-relaxed text-[#767169]">
-        {siteConfig.policies.filePrivacySummary}
-      </p>
+      <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+        <p className="text-[11px] leading-relaxed text-[#767169]">
+          {siteConfig.policies.filePrivacySummary}
+        </p>
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="inline-flex h-12 w-full items-center justify-center bg-[#FF641E] px-6 text-sm font-semibold text-[#101010] transition-colors hover:bg-[#FF783B] disabled:opacity-60 sm:w-auto"
-      >
-        {submitting ? "Sending brief…" : "Send brief to Susi Labs"}
-      </button>
+        <button
+          type="submit"
+          disabled={submitting}
+          className="inline-flex h-11 shrink-0 items-center justify-center bg-[#FF641E] px-6 text-sm font-semibold text-[#101010] transition-colors hover:bg-[#FF783B] disabled:opacity-60"
+        >
+          {submitting ? "Sending brief…" : "Send brief to Susi Labs"}
+        </button>
+      </div>
     </form>
   );
 }

@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 export default function StartWithIdeaPage() {
   return (
-    <div className="mx-auto max-w-[1380px] px-5 pb-12 pt-5 sm:px-8 sm:pt-7 lg:pb-16 lg:pt-7">
-      <div className="grid gap-14 lg:grid-cols-12">
+    <div className="mx-auto max-w-[1380px] px-5 pb-8 pt-4 sm:px-8 sm:pt-5 lg:pb-10 lg:pt-5">
+      <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FF641E]">
             Start with an idea
@@ -54,7 +54,7 @@ export default function StartWithIdeaPage() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="border border-[#242424] bg-[#121212] p-6 sm:p-8">
+          <div className="border border-[#242424] bg-[#121212] p-5 sm:p-6">
             <IdeaFormWrapper />
           </div>
         </div>
